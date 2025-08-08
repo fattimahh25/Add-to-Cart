@@ -1,0 +1,100 @@
+[
+ {
+   "id": 0,
+   "title": "Classic Chocolate Cake",
+   "description": "Rich and moist dark chocolate cake",
+   "price": 24.99,
+   "category": "chocolate"
+ },
+ {
+   "id": 1,
+   "title": "Chocolate Fudge Cake",
+   "description": "Layered cake with creamy chocolate fudge",
+   "price": 29.99,
+   "category": "chocolate"
+ },
+ {
+   "id": 2,
+   "title": "German Chocolate Cake",
+   "description": "Coconut-pecan frosting on chocolate layers",
+   "price": 34.50,
+   "category": "chocolate"
+ },
+ {
+   "id": 3,
+   "title": "Chocolate Lava Cake",
+   "description": "Warm cake with a gooey chocolate center",
+   "price": 19.99,
+   "category": "chocolate"
+ },
+ {
+   "id": 4,
+   "title": "Chocolate Hazelnut Cake",
+   "description": "Nutty delight with chocolate ganache",
+   "price": 27.75,
+   "category": "chocolate"
+ },
+ {
+   "id": 5,
+   "title": "Vanilla Bean Cake",
+   "description": "Classic cake made with real vanilla beans",
+   "price": 22.00,
+   "category": "vanilla"
+ },
+ {
+   "id": 6,
+   "title": "Vanilla Almond Cake",
+   "description": "Soft vanilla sponge with almond cream",
+   "price": 25.50,
+   "category": "vanilla"
+ },
+ {
+   "id": 7,
+   "title": "Vanilla Buttercream Cake",
+   "description": "Smooth buttercream frosting on vanilla layers",
+   "price": 23.99,
+   "category": "vanilla"
+ },
+ {
+   "id": 8,
+   "title": "Vanilla Confetti Cake",
+   "description": "Vanilla cake with colorful sprinkles inside",
+   "price": 21.99,
+   "category": "vanilla"
+ },
+ {
+   "id": 9,
+   "title": "Vanilla Strawberry Cream Cake",
+   "description": "Vanilla cake filled with whipped cream and strawberries",
+   "price": 26.50,
+   "category": "vanilla"
+ },
+ {
+   "id": 10,
+   "title": "Strawberry Shortcake",
+   "description": "Fresh strawberries and cream over sponge cake",
+   "price": 24.25,
+   "category": "berry"
+ },
+ {
+   "id": 11,
+   "title": "Blueberry Cheesecake",
+   "description": "Creamy cheesecake with blueberry topping",
+   "price": 28.99,
+   "category": "berry"
+ },
+ {
+   "id": 12,
+   "title": "Raspberry Chocolate Cake",
+   "description": "Decadent chocolate cake with raspberry filling",
+   "price": 30.00,
+   "category": "berry"
+ },
+ {
+   "id": 13,
+   "title": "Mixed Berry Tart Cake",
+   "description": "Berry medley with vanilla custard on sponge base",
+   "price": 27.50,
+   "category": "berry"
+ }
+]

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Document</title>
+ <style>
+  body{
+   margin: 0;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+  margin-top: 200px;
+  }
+  .detail{
+      width: 220px;
+      padding: 20px;
+      border-radius: 8px;
+      background-color: #111;
+      color: white;
+      box-shadow: 0 4px 8px rgb(0 0 0 / 0.3);
+      transition: transform 0.2s ease;
+  }
+  .detail:hover{
+          transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgb(0 0 0 / 0.5);
+  }
+  h4{
+   color: green;
+  }
+  button {
+      padding: 10px;
+      background-color: #111;
+      color: white;
+      justify-content: center;
+      border-radius: 5px;
+      border: none;
+      align-items: center;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #444;
+    }
+ </style>
+</head>
+<body>
+ <!-- Cart display -->
+<div id="cart-container">
+ <h2>Cart</h2>
+ <div id="cart">Your cart is empty.</div>
+ <p>Total: $<span id="total">0</span></p>
+</div>
+ <div class="detail">
+  <h1 id="productName"></h1>
+  <p id="productDescription"></p>
+  <h4 id="productPrice"></h4>
+  <button onclick="addToCart(id)">Add to Cart</button>
+ </div>
+ </div>
+
+ <script>
+  let products = [];
+  fetch("data.json")
+  .then(res => res.json())
+  .then(data =>{
+   products = data;
+
+   let productName = document.getElementById("productName");
+   let productDescription = document.getElementById("productDescription");
+   let productPrice = document.getElementById("productPrice");
+
+   let params = new URLSearchParams(window.location.search);
+   let paramid = params.get("id");
+if(paramid !== null){
+ productName.textContent = products[paramid].title;
+ productDescription.textContent = products[paramid].description;
+ productPrice.textContent = products[paramid].price
+}
+  })
+
+    // Add to cart function
+    function addToCart(id) {
+    const product = cardsData.find(card => card.id === id);
+    if (!product) return;
+
+    // Add product to cart array
+    cartItems.push(product);
+
+    // Update total price
+    total += product.price;
+
+    // Update cart display text
+    updateCartDisplay();
+  }
+
+  function updateCartDisplay() {
+    if (cartItems.length === 0) {
+      cartDiv.innerText = "Your cart is empty.";
+      totalSpan.innerText = "0";
+      return;
+    }
+    // Show list of products in cart
+    let cartText = '';
+    cartItems.forEach(item => {
+      cartText += `${item.title} - $${item.price}\n`;
+    });
+
+    cartDiv.innerText = cartText;
+    totalSpan.innerText = total;
+  }
+ </script>
+</body>
+</html>

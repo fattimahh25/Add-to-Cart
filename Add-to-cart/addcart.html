@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shopping Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    #cart {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 400px;
+      margin: auto;
+      white-space: pre-wrap;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    #total {
+      font-weight: bold;
+      color: #e74c3c;
+      font-size: 1.2rem;
+      margin-top: 15px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      background-color: #3498db;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>Your Cart</h2>
+  <div id="cart"></div>
+  <p>Total: $<span id="total">0</span></p>
+  <button onclick="clearCart()">Clear Cart</button>
+
+  <script>
+    let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    const cartDiv = document.getElementById('cart');
+    const totalSpan = document.getElementById('total');
+
+    function displayCart() {
+      if (cartItems.length === 0) {
+        cartDiv.innerText = "Your cart is empty.";
+        totalSpan.innerText = "0";
+        return;
+      }
+
+      let cartText = '';
+      let total = 0;
+      cartItems.forEach(item => {
+        cartText += `${item.title} - $${item.price}\n`;
+        total += item.price;
+      });
+
+      cartDiv.innerText = cartText;
+      totalSpan.innerText = total;
+    }
+
+    function clearCart() {
+      localStorage.removeItem('cartItems');
+      cartItems = [];
+      displayCart();
+    }
+
+    displayCart();
+  </script>
+</body>
+</html>
